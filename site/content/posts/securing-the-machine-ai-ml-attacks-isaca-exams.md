@@ -17,7 +17,7 @@ This guide bridges that gap. It provides an engineering-level breakdown of moder
 
 ## Part 1: The Threat Landscape—Where AI/ML Actually Breaks
 
-In the wild, attackers rarely spend days craftily jailbreaking prompts if they can simply compromise a Kubernetes cluster hosting an unauthenticated ML framework. AI security requires an understanding of three distinct attack surfaces: **Infrastructure & Orchestration**, **Model Pipeline Integrity**, and **Output & Inference Exploits**.
+In the wild, attackers rarely spend days crafting jailbreak prompts if they can simply compromise a Kubernetes cluster hosting an unauthenticated ML framework. AI security requires an understanding of three distinct attack surfaces: **Infrastructure & Orchestration**, **Model Pipeline Integrity**, and **Output & Inference Exploits**.
 
 ![The AI/ML adversarial attack surface: infrastructure and orchestration, pipeline and model integrity, and output and inference exploits](/images/posts/1000004897.jpg)
 
@@ -25,10 +25,10 @@ In the wild, attackers rarely spend days craftily jailbreaking prompts if they c
 
 Traditional infrastructure vulnerabilities are currently the leading cause of enterprise AI breaches. Attackers target the cluster computing and registry frameworks that manage heavy AI workloads:
 
-- **Ray / ShadowRay (CVE-2024-2182):**
+- **Ray / ShadowRay (CVE-2023-48022):**
   - **The Vulnerability:** Ray, an open-source compute framework by Anyscale widely used for distributed training, left its dashboard and client submission ports unauthenticated by default.
   - **The Exploit:** Adversaries scanned for open port 8265 and submitted arbitrary jobs via the Jobs API, executing remote code across thousands of GPU nodes. Hundreds of clusters were compromised for unauthorized GPU cryptomining and data exfiltration before enterprise teams recognized that Ray lacked built-in authentication on internal ports.
-- **MLflow Model Registries (CVE-2023-4316 / CVE-2024-27132):**
+- **MLflow Model Registries (CVE-2023-1177):**
   - **The Vulnerability:** MLflow manages experiment tracking and model versioning. Vulnerabilities in input sanitization allowed path traversal on artifact-loading endpoints.
   - **The Exploit:** Attackers issued malformed API requests to read arbitrary files (such as `/etc/passwd` or cloud IMDS metadata tokens) from the underlying server hosting the model registry.
 - **Hugging Face / Model Hub Token Leakage (2024):**
@@ -84,7 +84,7 @@ Moving beyond high-level policy requires engineering a defense-in-depth architec
 ### Defense 3: Runtime Inference Protection & Output Defense
 
 - **Dynamic Input and Output Guardrails:**
-  - Deploy a dedicated dual-layer gateway (e.g., Llama Guard, NeMo Guardrails, or custom proxy scrapers) sitting between the user and the model.
+  - Deploy a dedicated dual-layer gateway (e.g., Llama Guard, NeMo Guardrails, or custom proxy gateways) sitting between the user and the model.
   - **Inbound:** Strip prompt injection patterns, system-prompt override attempts, and dangerous input vectors.
   - **Outbound:** Run Data Loss Prevention (DLP) engines (e.g., Presidio) to intercept and redact PII, credit cards, API keys, or proprietary IP before it reaches the user.
 - **Rate-Limiting & Query Pattern Analysis:**
@@ -145,4 +145,4 @@ Early certification manuals in rapidly evolving fields like AI are prone to supe
 - **Instrument, Don't Guess:** Continuously monitor for data drift, performance degradation, and anomalous query volumes to catch silent failures and inference attacks.
 - **Governing AI Requires Structured Frameworks:** Use standard frameworks (ISO 42001, NIST AI RMF, COBIT) to align boardroom governance with engineering realities.
 
-Stay in tune to [themissingsunday.com](https://themissingsunday.com) for more security architecture and AI related posts.
+Stay tuned to [themissingsunday.com](https://themissingsunday.com) for more security architecture and AI-related posts.
