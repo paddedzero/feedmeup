@@ -145,4 +145,4 @@ Early certification manuals in rapidly evolving fields like AI are prone to supe
 - **Instrument, Don't Guess:** Continuously monitor for data drift, performance degradation, and anomalous query volumes to catch silent failures and inference attacks.
 - **Governing AI Requires Structured Frameworks:** Use standard frameworks (ISO 42001, NIST AI RMF, COBIT) to align boardroom governance with engineering realities.
 
-For additional exam notes, study guides, and security architecture deep dives, visit [themissingsunday.com](https://themissingsunday.com).
+Stay in tune to [themissingsunday.com](https://themissingsunday.com) for more security architecture and AI related posts.
